@@ -116,7 +116,7 @@ section.block{padding-top:56px;padding-bottom:40px;max-width:980px;margin:0 auto
 .sec-sub{text-align:center;color:var(--muted);margin:6px auto 30px;max-width:520px}
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .type{background:var(--paper);border:1px solid rgba(201,161,91,.35);border-radius:20px;overflow:hidden;min-width:0}
-.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#e3c493,#a8744a)}
+.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#e3c493,#a8744a);overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .type .tx{padding:16px 18px 20px}
 .type h3{font-size:1.1rem;margin:0 0 4px;color:var(--clay)}
@@ -251,26 +251,47 @@ section.block{padding-top:56px;padding-bottom:40px;max-width:980px;margin:0 auto
     <h2 class="sec-title">قراره چی در انتظارته؟</h2>
     <p class="sec-sub">نوع ماساژ رو با هم و بر اساس نیاز بدنت انتخاب می‌کنیم؛ هر چی خسته‌تری، همون رو بهت می‌دیم.</p>
     <div class="types">
+
+      <!-- کارت ۱: ماساژ آرامش‌بخش -->
       <div class="type">
-        <div class="ph"><img loading="lazy" decoding="async" alt="ماساژ آرامش‌بخش"
-          src="https://images.unsplash.com/photo-1712725213051-8d7d6a52edaf?auto=format&fit=crop&w=700&q=65" onerror="this.remove()"></div>
+        <div class="ph" style="background-image:url('https://wsrv.nl/?url=images.pexels.com/photos/3865676/pexels-photo-3865676.jpeg&w=700&q=75&output=jpg');background-size:cover;background-position:center">
+          <img loading="lazy" decoding="async" alt="ماساژ آرامش‌بخش"
+               src="https://wsrv.nl/?url=images.pexels.com/photos/3865676/pexels-photo-3865676.jpeg&w=700&q=75&output=jpg"
+               onerror="this.style.display='none'">
+        </div>
         <div class="tx"><h3>ماساژ آرامش‌بخش</h3><p>حرکات نرم و کشیده برای شل شدن عضلات، کم شدن استرس و یک خواب راحت‌تر.</p></div>
       </div>
+
+      <!-- کارت ۲: گردن، شانه و کمر -->
       <div class="type">
-        <div class="ph"><img loading="lazy" decoding="async" alt="ماساژ گردن، شانه و کمر"
-          src="https://images.unsplash.com/photo-1650044252595-cacd425982ff?auto=format&fit=crop&w=700&q=65" onerror="this.remove()"></div>
+        <div class="ph" style="background-image:url('https://wsrv.nl/?url=images.pexels.com/photos/3997989/pexels-photo-3997989.jpeg&w=700&q=75&output=jpg');background-size:cover;background-position:center">
+          <img loading="lazy" decoding="async" alt="ماساژ گردن، شانه و کمر"
+               src="https://wsrv.nl/?url=images.pexels.com/photos/3997989/pexels-photo-3997989.jpeg&w=700&q=75&output=jpg"
+               onerror="this.style.display='none'">
+        </div>
         <div class="tx"><h3>گردن، شانه و کمر</h3><p>مخصوص خستگی پشت میز کار و رانندگی؛ همون‌جایی که بیشتر از همه گرفته.</p></div>
       </div>
+
+      <!-- کارت ۳: ماساژ عمقی و ورزشی -->
       <div class="type">
-        <div class="ph"><img loading="lazy" decoding="async" alt="ماساژ عمقی و ورزشی"
-          src="https://images.unsplash.com/photo-1761284758997-1074f2a33114?auto=format&fit=crop&w=700&q=65" onerror="this.remove()"></div>
+        <div class="ph" style="background-image:url('https://wsrv.nl/?url=images.pexels.com/photos/3757954/pexels-photo-3757954.jpeg&w=700&q=75&output=jpg');background-size:cover;background-position:center">
+          <img loading="lazy" decoding="async" alt="ماساژ عمقی و ورزشی"
+               src="https://wsrv.nl/?url=images.pexels.com/photos/3757954/pexels-photo-3757954.jpeg&w=700&q=75&output=jpg"
+               onerror="this.style.display='none'">
+        </div>
         <div class="tx"><h3>ماساژ عمقی و ورزشی</h3><p>فشار متمرکز روی گرفتگی‌های سفت عضله، مناسب کسانی که ورزش می‌کنند یا زیاد سرپا هستند.</p></div>
       </div>
+
+      <!-- کارت ۴: ماساژ پا -->
       <div class="type">
-        <div class="ph"><img loading="lazy" decoding="async" alt="ماساژ پا"
-          src="https://images.unsplash.com/photo-1675159364615-38e1f6b62282?auto=format&fit=crop&w=700&q=65" onerror="this.remove()"></div>
+        <div class="ph" style="background-image:url('https://wsrv.nl/?url=images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg&w=700&q=75&output=jpg');background-size:cover;background-position:center">
+          <img loading="lazy" decoding="async" alt="ماساژ پا"
+               src="https://wsrv.nl/?url=images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg&w=700&q=75&output=jpg"
+               onerror="this.style.display='none'">
+        </div>
         <div class="tx"><h3>ماساژ پا</h3><p>برای پاهایی که تمام روز بار تو رو کشیده‌اند؛ سبک‌شدن و گرمای دلچسب.</p></div>
       </div>
+
     </div>
     <p class="note">اگر بیماری خاصی، آسیب‌دیدگی یا حساسیت پوستی داری، موقع هماهنگی حتماً بگو.</p>
   </section>
@@ -286,7 +307,7 @@ section.block{padding-top:56px;padding-bottom:40px;max-width:980px;margin:0 auto
     </div>
   </section>
 
-  <!-- ================= اطلاعات ماساژور (پایین صفحه) ================= -->
+  <!-- ================= اطلاعات ماساژور ================= -->
   <section class="master gut" id="master">
     <div class="master-in">
       <h2 class="sec-title">ماساژور تو</h2>
@@ -313,7 +334,6 @@ section.block{padding-top:56px;padding-bottom:40px;max-width:980px;margin:0 auto
             <svg viewBox="0 0 1080 707" aria-hidden="true">
               <defs><radialGradient id="bgB" cx="75%" cy="10%" r="95%"><stop offset="0" stop-color="#1e212b"/><stop offset="1" stop-color="#0f1117"/></radialGradient></defs>
               <rect width="1080" height="707" fill="url(#bgB)"/>
-              <!-- QR اینستاگرام -->
               <g transform="translate(55 100)">
                 <g id="qrDots" fill="#e9cf7a"></g>
                 <rect x="100" y="100" width="110" height="110" rx="24" fill="#12141b"/>
@@ -321,18 +341,15 @@ section.block{padding-top:56px;padding-bottom:40px;max-width:980px;margin:0 auto
                 <circle cx="155" cy="155" r="15" fill="none" stroke="#e9cf7a" stroke-width="6"/>
                 <circle cx="174" cy="136" r="4.5" fill="#e9cf7a"/>
               </g>
-              <!-- شماره -->
               <rect x="462" y="146" width="34" height="60" rx="8" fill="none" stroke="#e8318f" stroke-width="4"/>
               <circle cx="479" cy="196" r="3.5" fill="#e8318f"/>
               <text id="svgPhone" class="yel" x="530" y="194" font-size="58" font-weight="800" font-style="italic" direction="ltr" text-anchor="start"
                     font-family="Vazirmatn, Tahoma, sans-serif" letter-spacing="1">0919 985 67 42</text>
-              <!-- اینستاگرام -->
               <rect x="458" y="296" width="46" height="46" rx="13" fill="none" stroke="#e8318f" stroke-width="4"/>
               <circle cx="481" cy="319" r="11" fill="none" stroke="#e8318f" stroke-width="4"/>
               <circle cx="494" cy="306" r="3" fill="#e8318f"/>
               <text id="svgIg" class="yel" x="530" y="337" font-size="68" font-weight="700" font-style="italic" direction="ltr" text-anchor="start"
                     font-family="Georgia, 'Times New Roman', serif" letter-spacing="1">j.f.masseur</text>
-              <!-- متن‌ها -->
               <text class="kufi pink" x="540" y="548" font-size="52" text-anchor="middle" direction="rtl">یه ماساژ عالی چه حسی داره ...؟</text>
               <text class="kufi pink" x="540" y="640" font-size="52" text-anchor="middle" direction="rtl">هل جرّبتَ تدليكاً رائعاً ...؟</text>
             </svg>
@@ -353,16 +370,13 @@ section.block{padding-top:56px;padding-bottom:40px;max-width:980px;margin:0 auto
           <a class="c2" id="igBtn" href="https://instagram.com/j.f.masseur" target="_blank" rel="noopener">اینستاگرام</a>
         </div>
       </div>
-      <p class="credit">عکس‌ها: Unsplash</p>
     </div>
   </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script>
-/* ===== اطلاعات ماساژور: اگر چیزی عوض شد، فقط اینجا را ویرایش کنید ===== */
 var CONFIG = { name: "J.F. Masseur", phone: "09199856742", phoneShow: "0919 985 67 42", instagram: "j.f.masseur" };
-/* ====================================================================== */
 var $ = function(id){ return document.getElementById(id); };
 $('whoName').textContent = CONFIG.name;
 $('phoneTxt').textContent = CONFIG.phoneShow;
@@ -374,7 +388,6 @@ var igUrl = 'https://instagram.com/' + CONFIG.instagram;
 $('igLink').href = igUrl; $('igBtn').href = igUrl;
 $('igLink').querySelector('bdi').textContent = '@' + CONFIG.instagram;
 
-/* QR واقعی اینستاگرام با نقطه‌های طلایی */
 function drawQR(){
   var g = $('qrDots');
   if (!g || typeof qrcode !== 'function') return;
@@ -397,7 +410,6 @@ function drawQR(){
 }
 window.addEventListener('load', drawQR);
 
-/* چرخش کارت */
 var flip = $('flip'), flipIn = $('flipIn');
 function toggleFlip(){ flipIn.classList.remove('nudge'); flip.classList.toggle('on'); }
 flip.addEventListener('click', toggleFlip);
@@ -409,7 +421,6 @@ if ('IntersectionObserver' in window){
   io.observe(flip);
 }
 
-/* لودینگ */
 var msgs = [
   'یه نفس عمیق بکش…',
   'شونه‌هات رو شل کن…',
@@ -432,7 +443,6 @@ setTimeout(closeLoader, 7400);
 setTimeout(function(){ $('skip').classList.add('show'); }, 2200);
 $('skip').addEventListener('click', closeLoader);
 
-/* جرقه‌های طلایی (سبک) */
 var cv = $('sparks'), cx = cv.getContext('2d'), parts = [], raf = null, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 function fit(){ cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
 fit(); addEventListener('resize', fit);
@@ -449,7 +459,6 @@ function loop(){
   if (parts.length) raf = requestAnimationFrame(loop); else { raf = null; cx.clearRect(0,0,cv.width,cv.height); }
 }
 
-/* باز کردن پاکت */
 var opened = false;
 $('env').addEventListener('click', function(){
   if (opened) return; opened = true;
