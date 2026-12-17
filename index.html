@@ -54,7 +54,7 @@ button{font:inherit;cursor:pointer;border:0}
 #skip{margin-top:22px;background:rgba(255,248,238,.16);color:#fff8ee;border:1px solid rgba(255,248,238,.55);padding:8px 26px;border-radius:30px;font-size:.85rem;font-weight:700;opacity:0;transition:opacity .7s}
 #skip.show{opacity:1}
 
-/* ================= پاکت هدیه (پشت‌رو، چرخش، باز شدن تمیز) ================= */
+/* ================= پاکت هدیه ================= */
 #hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:36px;padding-bottom:44px;overflow:hidden;
   background:radial-gradient(ellipse at 50% 20%,#fff8ec 0%,#fde4c3 50%,#f5c796 100%);
   transition:opacity .9s ease}
@@ -63,21 +63,16 @@ button{font:inherit;cursor:pointer;border:0}
 .kicker{font-size:.95rem;font-weight:700;background:rgba(255,255,255,.65);padding:6px 20px;border-radius:30px;border:1px solid rgba(201,98,61,.28);color:#7c3f23;box-shadow:0 4px 12px rgba(160,90,45,.1)}
 .hero-title{font-size:clamp(1.75rem,6.5vw,2.5rem);line-height:1.5;margin:0;font-weight:700;color:#7c3f23}
 
-.env-scene{position:relative;width:min(84vw,330px);height:270px;margin-top:42px;perspective:1000px;display:grid;place-items:center}
-.env-3d{position:relative;width:100%;height:210px;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.35,.1,.25,1);cursor:pointer;-webkit-tap-highlight-color:transparent}
-/* حالت اولیه: پشت پاکت رو به بیننده */
-.env-3d{transform:rotateY(180deg)}
+.env-scene{position:relative;width:min(84vw,330px);height:295px;margin-top:34px;perspective:1000px;display:grid;place-items:center}
+.env-3d{position:relative;width:100%;height:205px;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.35,.1,.25,1);cursor:pointer;-webkit-tap-highlight-color:transparent;transform:rotateY(180deg)}
 .env-3d.spin-to-front{transform:rotateY(360deg)}
 
 .env-face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 36px rgba(125,70,30,.26)}
-/* روی پاکت (Front) */
-.env-front{background:linear-gradient(160deg,#f3d3a2,#dfb074);transform:rotateY(0deg);overflow:visible}
-/* پشت پاکت (Back) */
+.env-front{background:linear-gradient(160deg,#f3d3a2,#dfb074);transform:rotateY(0deg)}
 .env-back{background:linear-gradient(160deg,#ecc896,#d4a267);transform:rotateY(180deg);display:grid;place-items:center;padding:24px;border:2px solid rgba(255,248,235,.6)}
-.env-back-text{background:rgba(255,250,240,.88);padding:16px 22px;border-radius:14px;border:1.5px dashed var(--clay);color:#6e371d;font-weight:700;font-size:1.08rem;line-height:1.8;box-shadow:0 6px 16px rgba(120,60,20,.15)}
+.env-back-text{background:rgba(255,250,240,.9);padding:16px 22px;border-radius:14px;border:1.5px dashed var(--clay);color:#6e371d;font-weight:700;font-size:1.08rem;line-height:1.8;box-shadow:0 6px 16px rgba(120,60,20,.15);text-align:center}
 .env-back-text small{display:block;font-size:.85rem;color:var(--clay);margin-top:4px}
 
-/* بدنه و درِ پاکت */
 .env-body{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#f6d8aa,#e3b67d);overflow:hidden}
 .env-front-pocket{position:absolute;inset:0;z-index:3;background:linear-gradient(165deg,#f0cb95,#d9a566);
   clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
@@ -92,16 +87,15 @@ button{font:inherit;cursor:pointer;border:0}
   transition:opacity .35s,transform .5s;box-shadow:0 5px 12px rgba(160,55,25,.38)}
 .env-3d.open .seal{opacity:0;transform:scale(.2)}
 
-/* کارت نامه که از داخل پاکت بیرون میاد (بدون بریدگی) */
-.letter-pop{position:absolute;left:7%;right:7%;top:8%;height:165px;z-index:5;
+.letter-pop{position:absolute;left:8%;right:8%;top:10%;height:158px;z-index:5;
   background:var(--paper);border-radius:12px;border:1.5px solid rgba(212,162,76,.65);
   box-shadow:0 10px 24px rgba(110,55,20,.2);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   padding:14px;text-align:center;
-  transform:translateY(28px) scale(.94);opacity:0;
+  transform:translateY(30px) scale(.94);opacity:0;
   transition:transform 1s cubic-bezier(.2,.8,.2,1) .35s,opacity .7s ease .35s;
   pointer-events:none}
-.env-3d.open .letter-pop{transform:translateY(-68px) scale(1);opacity:1}
+.env-3d.open .letter-pop{transform:translateY(-62px) scale(1);opacity:1}
 .letter-pop .mini-heart{font-size:1.35rem;color:var(--clay);line-height:1}
 .letter-pop b{font-size:1.05rem;color:#6e371d;font-weight:700}
 .letter-pop span{font-size:.82rem;color:var(--muted);font-weight:500}
@@ -112,12 +106,19 @@ button{font:inherit;cursor:pointer;border:0}
 #envMsg.show{opacity:1;transform:none}
 #sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
-/* ================= محتوای اصلی و نامه ================= */
-#content{background:linear-gradient(180deg,#fffaf2 0%,#fff4e5 50%,#ffeedb 100%)}
-#letterSec{padding-top:46px;padding-bottom:40px}
+/* ================= محتوای اصلی و نامه با افکت تیلت و درخشش ================= */
+#content{position:relative;background:linear-gradient(180deg,#fffaf2 0%,#fff4e5 50%,#ffeedb 100%);padding-bottom:20px}
+#letterSec{padding-top:48px;padding-bottom:38px;perspective:1000px}
 .paper{position:relative;max-width:580px;margin:0 auto;background:var(--paper);border-radius:24px;padding:42px 22px 38px;text-align:center;
-  border:1.5px solid rgba(212,162,76,.6);box-shadow:0 16px 36px rgba(180,115,60,.14)}
-.paper::before{content:"";position:absolute;inset:9px;border:1px solid rgba(212,162,76,.35);border-radius:16px;pointer-events:none}
+  border:1.5px solid rgba(212,162,76,.6);box-shadow:0 16px 36px rgba(180,115,60,.14);
+  transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
+.paper::before{content:"";position:absolute;inset:9px;border:1px solid rgba(212,162,76,.35);border-radius:16px;pointer-events:none;z-index:2}
+/* هاله نور طلایی دنبال‌کننده لمس روی نامه */
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(circle 180px at var(--mx,50%) var(--my,50%),rgba(255,218,140,.32),transparent 70%);
+  opacity:0;transition:opacity .35s ease}
+.paper:hover::after,.paper.tilting::after{opacity:1}
+.paper .rv{position:relative;z-index:3}
 .lotus-icon{display:block;margin:0 auto 12px}
 .eyebrow{font-size:.95rem;color:var(--sage);font-weight:700}
 .thought{font-size:.98rem;color:var(--muted);margin:8px 0 0;font-weight:500}
@@ -136,31 +137,11 @@ button{font:inherit;cursor:pointer;border:0}
 .shown .rv{animation:rise .6s ease forwards;animation-delay:calc(var(--i)*.2s + .1s)}
 @keyframes rise{to{opacity:1;transform:none}}
 
-/* ================= گالری ثابت، شاد و لوکس ماساژ و اسپا ================= */
-.gallery-sec{padding-top:24px;padding-bottom:44px;max-width:920px;margin:0 auto}
-.sec-title{font-size:clamp(1.55rem,5.2vw,2.1rem);text-align:center;margin:0;font-weight:700;color:#7c3f23}
-.sec-sub{text-align:center;color:var(--muted);margin:6px auto 24px;max-width:540px;font-size:.95rem;font-weight:600}
-.spa-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media (min-width:680px){.spa-grid{grid-template-columns:repeat(3,1fr)}}
-.spa-card{position:relative;border-radius:20px;padding:8px;background:linear-gradient(135deg,#fae0b5,#fff9ee 50%,#eccb92);
-  box-shadow:0 12px 26px rgba(165,100,50,.16);transition:transform .3s ease}
-.spa-card:hover{transform:translateY(-4px)}
-.spa-card-inner{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#f3d6ae,#d9a567)}
-.spa-card-inner img{width:100%;height:100%;object-fit:cover;display:block}
-.spa-card-inner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(58,28,12,.62) 0%,rgba(58,28,12,0) 55%)}
-.spa-cap{position:absolute;bottom:10px;right:12px;left:12px;z-index:2;color:#fff8ee;text-align:right}
-.spa-cap b{display:block;font-size:clamp(.92rem,3.4vw,1.08rem);font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.45)}
-.spa-cap span{font-size:.76rem;opacity:.92;text-shadow:0 1px 5px rgba(0,0,0,.45);font-weight:500}
-
-.spa-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
-.chip{display:inline-flex;align-items:center;gap:7px;background:#fffaf1;border:1.5px solid rgba(212,162,76,.48);color:#6e3d24;
-  padding:8px 16px;border-radius:30px;font-size:.88rem;font-weight:700;box-shadow:0 5px 14px rgba(180,115,60,.1)}
-.chip svg{width:18px;height:18px;flex:none;stroke:var(--clay);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.spa-note{text-align:center;color:#8a5c40;font-size:.92rem;margin-top:20px;background:rgba(212,162,76,.14);border-radius:16px;padding:12px 18px;font-weight:600}
-
 /* ================= اطلاعات ماساژور ================= */
 .master{background:radial-gradient(ellipse at 50% 0%,rgba(244,186,120,.28),transparent 60%),#fff5e8;padding-top:54px;padding-bottom:58px;border-top:1px solid rgba(212,162,76,.35)}
 .master-in{max-width:520px;margin:0 auto}
+.sec-title{font-size:clamp(1.55rem,5.2vw,2.1rem);text-align:center;margin:0;font-weight:700;color:#7c3f23}
+.sec-sub{text-align:center;color:var(--muted);margin:6px auto 24px;max-width:520px;font-size:.95rem;font-weight:600}
 .flip{width:100%;max-width:440px;margin:0 auto;aspect-ratio:1080/707;perspective:1100px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:6px}
 .flip-in{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .flip.on .flip-in{transform:rotateY(180deg)}
@@ -183,11 +164,14 @@ button{font:inherit;cursor:pointer;border:0}
 .cta a{flex:1;text-align:center;text-decoration:none;padding:12px 10px;border-radius:40px;font-weight:700;font-size:.98rem}
 .cta .c1{background:var(--clay);color:#fff;box-shadow:0 6px 14px rgba(201,98,61,.26)}
 .cta .c2{background:#fff;border:1.5px solid var(--clay);color:var(--clay)}
+
+/* بوم ذرات شناور و قلب‌های پس‌زمینه */
+#ambientCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 </style>
 </head>
 <body class="locked">
 
-<!-- ================= لودینگ لوکس و آرام ================= -->
+<!-- ================= لودینگ حرفه‌ای ================= -->
 <div id="loader" role="status">
   <div class="sparkles"><i></i><i></i><i></i><i></i></div>
   <div class="stage">
@@ -258,6 +242,9 @@ button{font:inherit;cursor:pointer;border:0}
 </header>
 <canvas id="sparks"></canvas>
 
+<!-- بوم افکت شاد قلب‌ها و ذرات طلایی شناور در کل سایت -->
+<canvas id="ambientCanvas"></canvas>
+
 <main id="content" class="hidden">
   <!-- ================= نامه اصلی ================= -->
   <section id="letterSec" class="gut">
@@ -283,68 +270,6 @@ button{font:inherit;cursor:pointer;border:0}
       <p class="invite rv" style="--i:8">این کارت یعنی یک ساعتِ فقط برای خودت؛ بی‌دغدغه، بی‌عجله.</p>
       <p class="how rv" style="--i:9">برای هماهنگی روز و ساعت، لازم نیست کاری بکنی؛ همه‌ی ترتیبش با همسرته.</p>
     </article>
-  </section>
-
-  <!-- ================= گالری ثابت و شاد ماساژ و اسپا ================= -->
-  <section class="gallery-sec gut" id="gallery">
-    <h2 class="sec-title">لحظه‌های آرامش</h2>
-    <p class="sec-sub">حوله‌های نرم، روغن‌های خوش‌عطر و دست‌هایی گرم؛ همه‌چیز برای یک آرامش کامل آماده‌ست.</p>
-
-    <div class="spa-grid">
-      <div class="spa-card">
-        <div class="spa-card-inner">
-          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/3865676/pexels-photo-3865676.jpeg&w=600&q=80&output=jpg" alt="ماساژ آرامش‌بخش">
-          <div class="spa-cap"><b>دست‌های گرم</b><span>رها شدن کامل عضلات</span></div>
-        </div>
-      </div>
-      <div class="spa-card">
-        <div class="spa-card-inner">
-          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/6621462/pexels-photo-6621462.jpeg&w=600&q=80&output=jpg" alt="حوله و روغن اسپا">
-          <div class="spa-cap"><b>حوله نرم و روغن معطر</b><span>عطر ملایم گل‌ها و تازگی پوست</span></div>
-        </div>
-      </div>
-      <div class="spa-card">
-        <div class="spa-card-inner">
-          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/3757954/pexels-photo-3757954.jpeg&w=600&q=80&output=jpg" alt="ماساژ با روغن">
-          <div class="spa-cap"><b>فشار حساب‌شده</b><span>سبک شدن شانه‌ها و کمر</span></div>
-        </div>
-      </div>
-      <div class="spa-card">
-        <div class="spa-card-inner">
-          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg&w=600&q=80&output=jpg" alt="فضای آرام اسپا">
-          <div class="spa-cap"><b>فضای گرم و آرام</b><span>نور ملایم و سکوت دلچسب</span></div>
-        </div>
-      </div>
-      <div class="spa-card">
-        <div class="spa-card-inner">
-          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg&w=600&q=80&output=jpg" alt="ماساژ پا">
-          <div class="spa-cap"><b>گرمای دلچسب</b><span>سبک شدن پاها و قدم‌ها</span></div>
-        </div>
-      </div>
-      <div class="spa-card">
-        <div class="spa-card-inner">
-          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/3188/love-romantic-bath-candlelight.jpg&w=600&q=80&output=jpg" alt="آرامش و اسپا">
-          <div class="spa-cap"><b>یک ساعت فقط مال تو</b><span>بی‌دغدغه و پر از آرامش</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="spa-chips">
-      <div class="chip">
-        <svg viewBox="0 0 24 24"><path d="M4 15h16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3Z"/><path d="M6 15V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"/><path d="M9 7V5h6v2"/></svg>
-        حوله‌ی نرم و گرم
-      </div>
-      <div class="chip">
-        <svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10Z"/><path d="M12 11v6"/></svg>
-        روغن معطر آرامش‌بخش
-      </div>
-      <div class="chip">
-        <svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-6.2-7-10a7 7 0 0 1 14 0c0 3.8-3 7-7 10Z"/><circle cx="12" cy="10.5" r="2.5"/></svg>
-        فضای خصوصی و امن
-      </div>
-    </div>
-
-    <p class="spa-note">هر جلسه با حوله‌ی تمیز، روغن گرم و زمان کافی برای ریلکس شدن کامل آماده می‌شه.</p>
   </section>
 
   <!-- ================= اطلاعات ماساژور ================= -->
@@ -448,9 +373,145 @@ function drawQR(){
 window.addEventListener('load', drawQR);
 
 /* ===== چرخش کارت ماساژور ===== */
-var flip = $('flip'), flipIn = $('flipIn');
+var flip = $('flip');
 flip.addEventListener('click', function(){ flip.classList.toggle('on'); });
 flip.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip.classList.toggle('on'); } });
+
+/* ===== افکت ۲: تیلت سه‌بعدی و هاله نور روی نامه (#paper) ===== */
+var paper = $('paper');
+function movePaper(e){
+  var rect = paper.getBoundingClientRect();
+  var cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  var cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+  var px = Math.max(0, Math.min(1, cx / rect.width));
+  var py = Math.max(0, Math.min(1, cy / rect.height));
+  paper.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+  paper.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+  var tiltX = (0.5 - py) * 7;
+  var tiltY = (px - 0.5) * 7;
+  paper.style.transform = 'rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
+  paper.classList.add('tilting');
+}
+function resetPaper(){
+  paper.style.transform = '';
+  paper.classList.remove('tilting');
+}
+paper.addEventListener('mousemove', movePaper);
+paper.addEventListener('mouseleave', resetPaper);
+paper.addEventListener('touchmove', movePaper, { passive: true });
+paper.addEventListener('touchend', resetPaper);
+paper.addEventListener('touchcancel', resetPaper);
+
+/* ===== افکت ۱ و ۲: بوم قلب‌های شناور پس‌زمینه + انفجار با لمس ===== */
+var acv = $('ambientCanvas'), actx = acv.getContext('2d');
+var adpr = Math.min(window.devicePixelRatio || 1, 1.5);
+var ambient = [], burstItems = [];
+function fitAmbient(){
+  acv.width = Math.round(innerWidth * adpr);
+  acv.height = Math.round(innerHeight * adpr);
+}
+fitAmbient();
+addEventListener('resize', fitAmbient);
+
+function createAmbient(){
+  return {
+    x: Math.random() * acv.width,
+    y: acv.height + 20 * adpr,
+    vx: (Math.random() - 0.5) * 0.35 * adpr,
+    vy: -(0.45 + Math.random() * 0.75) * adpr,
+    size: (5 + Math.random() * 7) * adpr,
+    a: 0.15 + Math.random() * 0.35,
+    phase: Math.random() * Math.PI * 2,
+    type: Math.random() < 0.45 ? 'heart' : 'orb',
+    color: Math.random() < 0.5 ? '233,145,110' : '226,178,86'
+  };
+}
+for (var i = 0; i < 22; i++){
+  var o = createAmbient();
+  o.y = Math.random() * acv.height;
+  ambient.push(o);
+}
+
+function drawHeart(ctx, x, y, s){
+  ctx.beginPath();
+  ctx.moveTo(x, y + s * 0.3);
+  ctx.bezierCurveTo(x, y, x - s, y, x - s, y + s * 0.45);
+  ctx.bezierCurveTo(x - s, y + s * 0.9, x, y + s * 1.15, x, y + s * 1.45);
+  ctx.bezierCurveTo(x, y + s * 1.15, x + s, y + s * 0.9, x + s, y + s * 0.45);
+  ctx.bezierCurveTo(x + s, y, x, y, x, y + s * 0.3);
+  ctx.fill();
+}
+
+function spawnTapBurst(clientX, clientY){
+  var x = clientX * adpr, y = clientY * adpr;
+  for (var i = 0; i < 12; i++){
+    var ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
+    var spd = (1.2 + Math.random() * 2.2) * adpr;
+    burstItems.push({
+      x: x, y: y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd - 0.8 * adpr,
+      size: (4.5 + Math.random() * 5.5) * adpr,
+      a: 1,
+      type: Math.random() < 0.55 ? 'heart' : 'spark',
+      color: Math.random() < 0.5 ? '225,120,85' : '245,195,95'
+    });
+  }
+}
+document.addEventListener('pointerdown', function(e){
+  if ($('content').classList.contains('hidden')) return;
+  spawnTapBurst(e.clientX, e.clientY);
+});
+
+function animateAmbient(){
+  actx.clearRect(0, 0, acv.width, acv.height);
+
+  /* ذرات شناور آرام پس‌زمینه */
+  for (var i = 0; i < ambient.length; i++){
+    var p = ambient[i];
+    p.phase += 0.02;
+    p.x += p.vx + Math.sin(p.phase) * 0.35 * adpr;
+    p.y += p.vy;
+    if (p.y < -30 * adpr){
+      ambient[i] = createAmbient();
+      continue;
+    }
+    actx.fillStyle = 'rgba(' + p.color + ',' + p.a + ')';
+    if (p.type === 'heart'){
+      drawHeart(actx, p.x, p.y, p.size * 0.75);
+    } else {
+      actx.beginPath();
+      actx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+      actx.fill();
+    }
+  }
+
+  /* انفجارهای تعاملی لمس */
+  for (var j = burstItems.length - 1; j >= 0; j--){
+    var b = burstItems[j];
+    b.x += b.vx;
+    b.y += b.vy;
+    b.vy += 0.04 * adpr;
+    b.vx *= 0.985;
+    b.vy *= 0.985;
+    b.a -= 0.022;
+    if (b.a <= 0){
+      burstItems.splice(j, 1);
+      continue;
+    }
+    actx.fillStyle = 'rgba(' + b.color + ',' + b.a.toFixed(2) + ')';
+    if (b.type === 'heart'){
+      drawHeart(actx, b.x, b.y, b.size * 0.7);
+    } else {
+      actx.beginPath();
+      actx.arc(b.x, b.y, b.size * 0.45, 0, Math.PI * 2);
+      actx.fill();
+    }
+  }
+
+  requestAnimationFrame(animateAmbient);
+}
+animateAmbient();
 
 /* ===== لودینگ ===== */
 var msgs = [
@@ -475,7 +536,7 @@ setTimeout(closeLoader, 6200);
 setTimeout(function(){ $('skip').classList.add('show'); }, 1800);
 $('skip').addEventListener('click', closeLoader);
 
-/* ===== جرقه‌های طلایی ===== */
+/* ===== جرقه‌های لحظه باز شدن پاکت ===== */
 var cv = $('sparks'), cx = cv.getContext('2d'), parts = [], raf = null, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 function fit(){ cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
 fit(); addEventListener('resize', fit);
@@ -497,7 +558,7 @@ function loop(){
   if (parts.length) raf = requestAnimationFrame(loop); else { raf = null; cx.clearRect(0,0,cv.width,cv.height); }
 }
 
-/* ===== باز کردن پاکت بدون باگ ===== */
+/* ===== باز کردن پاکت ===== */
 var opened = false;
 function openEnvelope(){
   if (opened) return; opened = true;
@@ -505,21 +566,16 @@ function openEnvelope(){
   $('tapHint').style.opacity = 0;
   $('envMsg').classList.add('show');
 
-  /* 1. چرخش از پشت به روبرو */
   envEl.classList.add('spin-to-front');
 
-  /* 2. باز شدن درِ پاکت و بیرون آمدن کارت نامه */
   setTimeout(function(){
     envEl.classList.add('open');
     burst();
+    spawnTapBurst(innerWidth / 2, innerHeight * 0.45);
   }, 1800);
 
   setTimeout(burst, 3200);
-
-  /* 3. محو شدن پاکت */
   setTimeout(function(){ $('hero').classList.add('out'); }, 5200);
-
-  /* 4. نمایش نامه اصلی و ورود به سایت */
   setTimeout(function(){
     $('hero').classList.add('hidden');
     $('sparks').classList.add('hidden');
