@@ -177,11 +177,6 @@ button{font:inherit;cursor:pointer;border:0}
 </head>
 <body class="locked">
 
-<!-- موسیقی ملایم آرامش‌بخش؛ بدون هیچ دکمه توقف -->
-<audio id="bgm" loop preload="auto">
-  <source src="https://cdn.pixabay.com/audio/2022/04/27/audio_67bcf729cf.mp3" type="audio/mpeg">
-</audio>
-
 <div id="loader" role="status">
   <div class="sparkles"><i></i><i></i><i></i><i></i></div>
   <div class="stage">
@@ -348,28 +343,126 @@ button{font:inherit;cursor:pointer;border:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script>
-/* ===== موسیقی ملایم پس‌زمینه (پخش خودکار، بدون دکمه توقف) ===== */
-var bgm = document.getElementById('bgm');
-var musicStarted = false;
+/* ===== موسیقی ملایم آرامش‌بخش (تولید خودکار داخلی، بدون نیاز به اینترنت/فیلترشکن و بدون دکمه توقف) ===== */
+var audioEngine = null;
+var musicOn = false;
 
 function startSoftMusic(){
-  if (!bgm || musicStarted) return;
-  bgm.volume = 0;
-  var p = bgm.play();
-  if (p && p.then){
-    p.then(function(){
-      musicStarted = true;
-      var v = 0;
-      var fade = setInterval(function(){
-        v += 0.02;
-        if (v >= 0.35){ v = 0.35; clearInterval(fade); }
-        bgm.volume = v;
-      }, 150);
-    }).catch(function(){});
-  } else {
-    musicStarted = true;
-  }
+  if (musicOn) return;
+  musicOn = true;
+
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioEngine){
+      var ctx = new AC();
+
+      /* فیلتر نرم برای گرم و مخملی شدن صدا */
+      var master = ctx.createGain();
+      master.gain.value = 0.001;
+
+      var filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 1100;
+      filter.Q.value = 0.6;
+
+      /* تاخیر ملایم برای حس فضای اسپا */
+      var delay = ctx.createDelay(2.0);
+      delay.delayTime.value = 0.55;
+
+      var delayGain = ctx.createGain();
+      delayGain.gain.value = 0.32;
+
+      var feedback = ctx.createGain();
+      feedback.gain.value = 0.38;
+
+      filter.connect(master);
+      filter.connect(delay);
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(delayGain);
+      delayGain.connect(master);
+      master.connect(ctx.destination);
+
+      audioEngine = { ctx: ctx, master: master, filter: filter };
+
+      /* محوشدن آرام صدا تا حد بسیار ملایم */
+      master.gain.setTargetAtTime(0.32, ctx.currentTime, 2.2);
+
+      /* آکوردهای پد بسیار آرام در پس‌زمینه (حس مدیتیشن و ماساژ) */
+      var padFreqs = [130.81, 164.81, 196.00, 246.94, 329.63]; // Cmaj9 نرم
+      padFreqs.forEach(function(f, idx){
+        var osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = f;
+
+        var g = ctx.createGain();
+        g.gain.value = 0.055;
+
+        /* نوسان بسیار کند برای نفس‌کشیدن پد */
+        var lfo = ctx.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.value = 0.07 + idx * 0.015;
+        var lfoGain = ctx.createGain();
+        lfoGain.gain.value = 0.03;
+        lfo.connect(lfoGain);
+        lfoGain.connect(g.gain);
+        lfo.start();
+
+        osc.connect(g);
+        g.connect(filter);
+        osc.start();
+      });
+
+      /* نُت‌های چنگ/زنگ بسیار ملایم و پراکنده با گام پنتاتونیک آرام */
+      var notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+      function playSoftBell(){
+        if (!audioEngine) return;
+        var now = ctx.currentTime;
+        var f = notes[Math.floor(Math.random() * notes.length)];
+        var osc = ctx.createOscillator();
+        var o2 = ctx.createOscillator();
+        var env = ctx.createGain();
+
+        osc.type = 'sine';
+        o2.type = 'triangle';
+        osc.frequency.value = f;
+        o2.frequency.value = f * 2;
+
+        var g2 = ctx.createGain();
+        g2.gain.value = 0.12;
+        o2.connect(g2);
+        g2.connect(env);
+        osc.connect(env);
+        env.connect(filter);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.11, now + 0.08);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+
+        osc.start(now);
+        o2.start(now);
+        osc.stop(now + 4.0);
+        o2.stop(now + 4.0);
+
+        setTimeout(playSoftBell, 1100 + Math.random() * 1900);
+      }
+      setTimeout(playSoftBell, 800);
+    }
+
+    if (audioEngine.ctx.state === 'suspended'){
+      audioEngine.ctx.resume();
+    }
+  } catch (e) {}
 }
+
+/* در اولین لمس یا کلیک روی صفحه، موسیقی به صورت خودکار فعال و تا ابد ملایم پخش می‌شود */
+['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function(evt){
+  window.addEventListener(evt, function once(){
+    startSoftMusic();
+    window.removeEventListener(evt, once);
+  }, { passive: true });
+});
 
 /* ===== اطلاعات ماساژور ===== */
 var CONFIG = { name: "J.F. Masseur", phone: "09199856742", phoneShow: "0919 985 67 42", instagram: "j.f.masseur" };
@@ -562,7 +655,10 @@ function closeLoader(){
 }
 setTimeout(closeLoader, 6200);
 setTimeout(function(){ $('skip').classList.add('show'); }, 1800);
-$('skip').addEventListener('click', closeLoader);
+$('skip').addEventListener('click', function(){
+  startSoftMusic();
+  closeLoader();
+});
 
 var cv = $('sparks'), cx = cv.getContext('2d'), parts = [], raf = null, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 function fit(){ cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
