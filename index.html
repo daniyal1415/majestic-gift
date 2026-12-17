@@ -71,7 +71,6 @@ button{font:inherit;cursor:pointer;border:0}
 .env-front{background:linear-gradient(160deg,#f3d3a2,#dfb074);transform:rotateY(0deg)}
 .env-back{background:linear-gradient(160deg,#ecc896,#d4a267);transform:rotateY(180deg);display:grid;place-items:center;padding:24px;border:2px solid rgba(255,248,235,.6)}
 .env-back-text{background:rgba(255,250,240,.9);padding:16px 22px;border-radius:14px;border:1.5px dashed var(--clay);color:#6e371d;font-weight:700;font-size:1.12rem;line-height:1.8;box-shadow:0 6px 16px rgba(120,60,20,.15);text-align:center}
-.env-back-text small{display:block;font-size:.85rem;color:var(--clay);margin-top:4px}
 
 .env-body{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#f6d8aa,#e3b67d);overflow:hidden}
 .env-front-pocket{position:absolute;inset:0;z-index:3;background:linear-gradient(165deg,#f0cb95,#d9a566);
@@ -97,8 +96,7 @@ button{font:inherit;cursor:pointer;border:0}
   pointer-events:none}
 .env-3d.open .letter-pop{transform:translateY(-62px) scale(1);opacity:1}
 .letter-pop .mini-heart{font-size:1.35rem;color:var(--clay);line-height:1}
-.letter-pop b{font-size:1.05rem;color:#6e371d;font-weight:700}
-.letter-pop span{font-size:.82rem;color:var(--muted);font-weight:500}
+.letter-pop span{font-size:.88rem;color:var(--muted);font-weight:600}
 
 .tap-hint{font-size:.94rem;color:#7a4327;animation:pulse 2s ease-in-out infinite;margin-top:10px;font-weight:700}
 @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
@@ -122,9 +120,10 @@ button{font:inherit;cursor:pointer;border:0}
 .eyebrow{font-size:.95rem;color:var(--sage);font-weight:700}
 .thought{font-size:.98rem;color:var(--muted);margin:8px 0 0;font-weight:500}
 .poem{margin:16px 0 6px}
-.poem span{display:block}
-.poem .l1{font-size:clamp(1.45rem,5.6vw,1.95rem);line-height:1.8;color:#5a3220;font-weight:700}
-.poem .l2{font-size:clamp(1.15rem,4.6vw,1.5rem);color:var(--clay);line-height:1.9;font-weight:700}
+.poem span{display:block;background:linear-gradient(135deg,#9e2a4b 0%,#d45732 50%,#c98a2e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.poem .l1{font-size:clamp(1.45rem,5.6vw,1.95rem);line-height:1.8;font-weight:700}
+.poem .l2{font-size:clamp(1.15rem,4.6vw,1.5rem);line-height:1.9;font-weight:700}
 .dedicate{font-size:1.35rem;margin-top:22px;color:#7c3f23;font-weight:700}
 .divider{width:90px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
 .voucher{display:inline-flex;flex-direction:column;align-items:center;padding:14px 28px;border-radius:16px;background:linear-gradient(135deg,#fff2d9,#fce0b6);border:1.5px dashed var(--gold)}
@@ -136,10 +135,9 @@ button{font:inherit;cursor:pointer;border:0}
 .shown .rv{animation:rise .6s ease forwards;animation-delay:calc(var(--i)*.2s + .1s)}
 @keyframes rise{to{opacity:1;transform:none}}
 
-/* ================= گالری عکس‌های مردانه ================= */
-.men-gallery{padding-top:18px;padding-bottom:42px;max-width:760px;margin:0 auto}
+/* ================= گالری ۲ عکسی مردانه ================= */
+.men-gallery{padding-top:18px;padding-bottom:42px;max-width:480px;margin:0 auto}
 .men-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media (min-width:640px){.men-grid{grid-template-columns:repeat(4,1fr)}}
 .men-card{position:relative;border-radius:18px;padding:7px;background:linear-gradient(135deg,#3b2618,#7a4c2a 50%,#2a190f);
   box-shadow:0 12px 26px rgba(90,50,20,.22)}
 .men-inner{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#2a190f}
@@ -219,7 +217,6 @@ button{font:inherit;cursor:pointer;border:0}
         <div class="env-face env-back">
           <div class="env-back-text">
             از طرف همسرت♥️
-            <small>برای تو ♡</small>
           </div>
         </div>
 
@@ -227,7 +224,6 @@ button{font:inherit;cursor:pointer;border:0}
           <div class="env-body"></div>
           <div class="letter-pop">
             <div class="mini-heart">♡</div>
-            <b>برای تو</b>
             <span>یک هدیه‌ی آرامش‌بخش</span>
           </div>
           <div class="env-front-pocket"></div>
@@ -270,7 +266,6 @@ button{font:inherit;cursor:pointer;border:0}
     </article>
   </section>
 
-  <!-- ================= گالری عکس‌های مردانه ================= -->
   <section class="men-gallery gut" id="menGallery">
     <div class="men-grid">
       <div class="men-card">
@@ -280,17 +275,7 @@ button{font:inherit;cursor:pointer;border:0}
       </div>
       <div class="men-card">
         <div class="men-inner">
-          <img loading="lazy" src="https://s7.uplod.ir/i/01238/uix1i8t0sfzj.jpg" alt="ماساژ مردانه">
-        </div>
-      </div>
-      <div class="men-card">
-        <div class="men-inner">
           <img loading="lazy" src="https://s7.uplod.ir/i/01238/j6mj64andn0c.jpg" alt="ماساژ مردانه">
-        </div>
-      </div>
-      <div class="men-card">
-        <div class="men-inner">
-          <img loading="lazy" src="https://s7.uplod.ir/i/01238/kzmnln338msy.jpg" alt="ماساژ مردانه">
         </div>
       </div>
     </div>
