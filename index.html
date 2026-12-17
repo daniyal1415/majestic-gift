@@ -19,7 +19,7 @@ button{font:inherit;cursor:pointer;border:0}
 .hidden{display:none!important}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* ================= لودینگ حرفه‌ای (نیلوفر و امواج اسپا) ================= */
+/* ================= لودینگ حرفه‌ای ================= */
 #loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;color:#fff8ee;
   background:radial-gradient(circle at 50% 35%,#e9b984 0%,#c98250 50%,#8f5231 100%);
   transition:opacity 1s ease,visibility 1s ease;overflow:hidden}
@@ -70,7 +70,7 @@ button{font:inherit;cursor:pointer;border:0}
 .env-face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 36px rgba(125,70,30,.26)}
 .env-front{background:linear-gradient(160deg,#f3d3a2,#dfb074);transform:rotateY(0deg)}
 .env-back{background:linear-gradient(160deg,#ecc896,#d4a267);transform:rotateY(180deg);display:grid;place-items:center;padding:24px;border:2px solid rgba(255,248,235,.6)}
-.env-back-text{background:rgba(255,250,240,.9);padding:16px 22px;border-radius:14px;border:1.5px dashed var(--clay);color:#6e371d;font-weight:700;font-size:1.08rem;line-height:1.8;box-shadow:0 6px 16px rgba(120,60,20,.15);text-align:center}
+.env-back-text{background:rgba(255,250,240,.9);padding:16px 22px;border-radius:14px;border:1.5px dashed var(--clay);color:#6e371d;font-weight:700;font-size:1.12rem;line-height:1.8;box-shadow:0 6px 16px rgba(120,60,20,.15);text-align:center}
 .env-back-text small{display:block;font-size:.85rem;color:var(--clay);margin-top:4px}
 
 .env-body{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#f6d8aa,#e3b67d);overflow:hidden}
@@ -106,14 +106,13 @@ button{font:inherit;cursor:pointer;border:0}
 #envMsg.show{opacity:1;transform:none}
 #sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
-/* ================= محتوای اصلی و نامه با افکت تیلت و درخشش ================= */
+/* ================= محتوای اصلی و نامه ================= */
 #content{position:relative;background:linear-gradient(180deg,#fffaf2 0%,#fff4e5 50%,#ffeedb 100%);padding-bottom:20px}
 #letterSec{padding-top:48px;padding-bottom:38px;perspective:1000px}
 .paper{position:relative;max-width:580px;margin:0 auto;background:var(--paper);border-radius:24px;padding:42px 22px 38px;text-align:center;
   border:1.5px solid rgba(212,162,76,.6);box-shadow:0 16px 36px rgba(180,115,60,.14);
   transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
 .paper::before{content:"";position:absolute;inset:9px;border:1px solid rgba(212,162,76,.35);border-radius:16px;pointer-events:none;z-index:2}
-/* هاله نور طلایی دنبال‌کننده لمس روی نامه */
 .paper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(circle 180px at var(--mx,50%) var(--my,50%),rgba(255,218,140,.32),transparent 70%);
   opacity:0;transition:opacity .35s ease}
@@ -136,6 +135,16 @@ button{font:inherit;cursor:pointer;border:0}
 .rv{opacity:0;transform:translateY(10px)}
 .shown .rv{animation:rise .6s ease forwards;animation-delay:calc(var(--i)*.2s + .1s)}
 @keyframes rise{to{opacity:1;transform:none}}
+
+/* ================= گالری عکس‌های مردانه ماساژ و اسپا ================= */
+.men-gallery{padding-top:18px;padding-bottom:42px;max-width:760px;margin:0 auto}
+.men-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (min-width:640px){.men-grid{grid-template-columns:repeat(4,1fr)}}
+.men-card{position:relative;border-radius:18px;padding:7px;background:linear-gradient(135deg,#3b2618,#7a4c2a 50%,#2a190f);
+  box-shadow:0 12px 26px rgba(90,50,20,.22)}
+.men-inner{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#2a190f}
+.men-inner img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(1.05)}
+.men-inner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(25,12,5,.55),transparent 45%)}
 
 /* ================= اطلاعات ماساژور ================= */
 .master{background:radial-gradient(ellipse at 50% 0%,rgba(244,186,120,.28),transparent 60%),#fff5e8;padding-top:54px;padding-bottom:58px;border-top:1px solid rgba(212,162,76,.35)}
@@ -165,13 +174,12 @@ button{font:inherit;cursor:pointer;border:0}
 .cta .c1{background:var(--clay);color:#fff;box-shadow:0 6px 14px rgba(201,98,61,.26)}
 .cta .c2{background:#fff;border:1.5px solid var(--clay);color:var(--clay)}
 
-/* بوم ذرات شناور و قلب‌های پس‌زمینه */
 #ambientCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 </style>
 </head>
 <body class="locked">
 
-<!-- ================= لودینگ حرفه‌ای ================= -->
+<!-- ================= لودینگ ================= -->
 <div id="loader" role="status">
   <div class="sparkles"><i></i><i></i><i></i><i></i></div>
   <div class="stage">
@@ -210,25 +218,20 @@ button{font:inherit;cursor:pointer;border:0}
 
     <div class="env-scene">
       <div class="env-3d" id="env" role="button" tabindex="0" aria-label="لمس کن تا پاکت بچرخد و باز شود">
-        <!-- پشت پاکت -->
         <div class="env-face env-back">
           <div class="env-back-text">
-            از طرف همسر عزیزت
+            از طرف همسرت♥️
             <small>برای تو ♡</small>
           </div>
         </div>
 
-        <!-- روی پاکت -->
         <div class="env-face env-front">
           <div class="env-body"></div>
-
-          <!-- کارت نامه بیرون‌آمدنی -->
           <div class="letter-pop">
             <div class="mini-heart">♡</div>
             <b>برای تو</b>
             <span>یک هدیه‌ی آرامش‌بخش</span>
           </div>
-
           <div class="env-front-pocket"></div>
           <div class="env-flap"></div>
           <div class="seal">♡</div>
@@ -241,8 +244,6 @@ button{font:inherit;cursor:pointer;border:0}
   </div>
 </header>
 <canvas id="sparks"></canvas>
-
-<!-- بوم افکت شاد قلب‌ها و ذرات طلایی شناور در کل سایت -->
 <canvas id="ambientCanvas"></canvas>
 
 <main id="content" class="hidden">
@@ -270,6 +271,32 @@ button{font:inherit;cursor:pointer;border:0}
       <p class="invite rv" style="--i:8">این کارت یعنی یک ساعتِ فقط برای خودت؛ بی‌دغدغه، بی‌عجله.</p>
       <p class="how rv" style="--i:9">برای هماهنگی روز و ساعت، لازم نیست کاری بکنی؛ همه‌ی ترتیبش با همسرته.</p>
     </article>
+  </section>
+
+  <!-- ================= گالری عکس‌های مردانه ================= -->
+  <section class="men-gallery gut" id="menGallery">
+    <div class="men-grid">
+      <div class="men-card">
+        <div class="men-inner">
+          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/3997991/pexels-photo-3997991.jpeg&w=600&q=80&output=jpg" alt="ماساژ مردانه">
+        </div>
+      </div>
+      <div class="men-card">
+        <div class="men-inner">
+          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/3757954/pexels-photo-3757954.jpeg&w=600&q=80&output=jpg" alt="ماساژ کمر و شانه">
+        </div>
+      </div>
+      <div class="men-card">
+        <div class="men-inner">
+          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg&w=600&q=80&output=jpg" alt="آرایشگاه و اسپا مردانه">
+        </div>
+      </div>
+      <div class="men-card">
+        <div class="men-inner">
+          <img loading="lazy" src="https://wsrv.nl/?url=images.pexels.com/photos/3985360/pexels-photo-3985360.jpeg&w=600&q=80&output=jpg" alt="ریلکسیشن و ماساژ">
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ================= اطلاعات ماساژور ================= -->
@@ -337,7 +364,6 @@ button{font:inherit;cursor:pointer;border:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script>
-/* ===== اطلاعات ماساژور ===== */
 var CONFIG = { name: "J.F. Masseur", phone: "09199856742", phoneShow: "0919 985 67 42", instagram: "j.f.masseur" };
 var $ = function(id){ return document.getElementById(id); };
 $('whoName').textContent = CONFIG.name;
@@ -372,12 +398,10 @@ function drawQR(){
 }
 window.addEventListener('load', drawQR);
 
-/* ===== چرخش کارت ماساژور ===== */
 var flip = $('flip');
 flip.addEventListener('click', function(){ flip.classList.toggle('on'); });
 flip.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip.classList.toggle('on'); } });
 
-/* ===== افکت ۲: تیلت سه‌بعدی و هاله نور روی نامه (#paper) ===== */
 var paper = $('paper');
 function movePaper(e){
   var rect = paper.getBoundingClientRect();
@@ -402,7 +426,6 @@ paper.addEventListener('touchmove', movePaper, { passive: true });
 paper.addEventListener('touchend', resetPaper);
 paper.addEventListener('touchcancel', resetPaper);
 
-/* ===== افکت ۱ و ۲: بوم قلب‌های شناور پس‌زمینه + انفجار با لمس ===== */
 var acv = $('ambientCanvas'), actx = acv.getContext('2d');
 var adpr = Math.min(window.devicePixelRatio || 1, 1.5);
 var ambient = [], burstItems = [];
@@ -466,7 +489,6 @@ document.addEventListener('pointerdown', function(e){
 function animateAmbient(){
   actx.clearRect(0, 0, acv.width, acv.height);
 
-  /* ذرات شناور آرام پس‌زمینه */
   for (var i = 0; i < ambient.length; i++){
     var p = ambient[i];
     p.phase += 0.02;
@@ -486,7 +508,6 @@ function animateAmbient(){
     }
   }
 
-  /* انفجارهای تعاملی لمس */
   for (var j = burstItems.length - 1; j >= 0; j--){
     var b = burstItems[j];
     b.x += b.vx;
@@ -513,7 +534,6 @@ function animateAmbient(){
 }
 animateAmbient();
 
-/* ===== لودینگ ===== */
 var msgs = [
   'یه نفس عمیق بکش…',
   'شونه‌هات رو شل کن…',
@@ -536,7 +556,6 @@ setTimeout(closeLoader, 6200);
 setTimeout(function(){ $('skip').classList.add('show'); }, 1800);
 $('skip').addEventListener('click', closeLoader);
 
-/* ===== جرقه‌های لحظه باز شدن پاکت ===== */
 var cv = $('sparks'), cx = cv.getContext('2d'), parts = [], raf = null, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 function fit(){ cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
 fit(); addEventListener('resize', fit);
@@ -558,7 +577,6 @@ function loop(){
   if (parts.length) raf = requestAnimationFrame(loop); else { raf = null; cx.clearRect(0,0,cv.width,cv.height); }
 }
 
-/* ===== باز کردن پاکت ===== */
 var opened = false;
 function openEnvelope(){
   if (opened) return; opened = true;
